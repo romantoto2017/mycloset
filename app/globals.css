@@ -1,0 +1,71 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--offwhite);
+  color: var(--ink);
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--font-mono), "Courier New", monospace; letter-spacing: 0.01em; }
+.muted { color: var(--graphite); }
+
+/* Costura: borde punteado con su propio ritmo, no el dashed del navegador */
+.seam {
+  background-image:
+    linear-gradient(90deg, var(--ink) 50%, transparent 0),
+    linear-gradient(90deg, var(--ink) 50%, transparent 0),
+    linear-gradient(0deg, var(--ink) 50%, transparent 0),
+    linear-gradient(0deg, var(--ink) 50%, transparent 0);
+  background-size: calc(var(--stitch) * 2) 1px, calc(var(--stitch) * 2) 1px, 1px calc(var(--stitch) * 2), 1px calc(var(--stitch) * 2);
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+/* Etiqueta de atelier: cinta blanca, un borde "sin terminar" */
+.tag {
+  position: relative;
+  background: var(--white);
+  padding: 14px 16px 14px 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 3px 88%, 0 76%, 4px 63%, 1px 50%, 4px 37%, 0 24%, 3px 12%);
+}
+
+/* Botón-etiqueta cosida */
+.btn {
+  appearance: none;
+  border: 0;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 12px 22px;
+  background: var(--ink);
+  color: var(--offwhite);
+  font: inherit;
+  font-family: var(--font-mono), monospace;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform var(--t-mid) var(--ease-cloth), opacity var(--t-mid) var(--ease-cloth);
+}
+.btn:active { transform: translateY(1px) rotate(-0.4deg); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn--ghost { background: transparent; color: var(--ink); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 1px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

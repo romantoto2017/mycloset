@@ -1,0 +1,14 @@
+:root {
+  --white: #ffffff;
+  --offwhite: #f4f2ec;
+  --chalk: #e6e3da;
+  --ink: #1a1a1a;
+  --graphite: #6b6a66;
+  --baste: #b3261e;
+  --ease-lamp: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-cloth: cubic-bezier(0.33, 0, 0.15, 1);
+  --t-slow: 900ms;
+  --t-mid: 500ms;
+  --stitch: 6px; /* largo de puntada de las costuras */
+  --tap: 44px;
+}

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.superpowers/
+test-results/
+playwright-report/
+tools/mannequin/assets/
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts
