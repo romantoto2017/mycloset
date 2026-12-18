@@ -69,7 +69,7 @@ function toItem(rec: ItemRecord, files: Record<string, Uint8Array>): Item {
   const it: Item = { ...rest };
   for (const k of BLOB_KEYS) {
     const ref = blobs?.[k];
-    if (ref && files[ref.path]) it[k] = new Blob([files[ref.path]], { type: ref.type });
+    if (ref && files[ref.path]) it[k] = new Blob([files[ref.path] as Uint8Array<ArrayBuffer>], { type: ref.type });
   }
   return it;
 }
