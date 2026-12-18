@@ -69,3 +69,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
+
+.install-hint {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 50; font-size: 13px; display: flex; gap: 8px; align-items: center;
+}
+.install-hint p { margin: 0; flex: 1; }
