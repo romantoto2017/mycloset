@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Courier_Prime, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import ServiceWorker from "./components/ServiceWorker";
-import InstallHint from "./components/InstallHint";
 
 const mono = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 const grotesk = Inter_Tight({ subsets: ["latin"], variable: "--font-grotesk" });
@@ -26,7 +25,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${mono.variable} ${grotesk.variable}`}>
       <body>
         {children}
-        <InstallHint />
         <ServiceWorker />
       </body>
     </html>
