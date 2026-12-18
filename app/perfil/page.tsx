@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Header from "@/app/components/Header";
 import SpotlightChoice from "@/app/onboarding/SpotlightChoice";
-import { normalizeName, saveProfile, type Mannequin } from "@/app/lib/profile";
+import Copia from "./Copia";
+import { getProfile, normalizeName, saveProfile, type Mannequin } from "@/app/lib/profile";
 import { atelierDate, STORAGE_ERROR, useProfile } from "@/app/lib/useProfile";
 import "@/app/onboarding/onboarding.css";
 
@@ -14,12 +15,23 @@ export default function Perfil() {
   const [name, setName] = useState("");
   const [mannequin, setMannequin] = useState<Mannequin | null>(null);
   const [msg, setMsg] = useState<"" | "saved" | "error">("");
+  const [createdAt, setCreatedAt] = useState("");
+
+  // Tras importar una copia el perfil puede cambiar: se vuelve a leer.
+  const reload = () =>
+    getProfile().then((p) => {
+      if (!p) return;
+      setName(p.name);
+      setMannequin(p.mannequin);
+      setCreatedAt(p.createdAt);
+    });
 
   useEffect(() => {
     if (state.status === "none") router.replace("/");
     if (state.status === "ready") {
       setName(state.profile.name);
       setMannequin(state.profile.mannequin);
+      setCreatedAt(state.profile.createdAt);
     }
   }, [state, router]);
 
@@ -54,7 +66,7 @@ export default function Perfil() {
             }}
           />
           <span className="muted">Alta</span>
-          <span data-testid="alta">{atelierDate(state.profile.createdAt)}</span>
+          <span data-testid="alta">{atelierDate(createdAt || state.profile.createdAt)}</span>
         </div>
         <p className="help mono muted">Maniquí</p>
         <SpotlightChoice
@@ -74,6 +86,7 @@ export default function Perfil() {
           </button>
         </div>
       </form>
+      <Copia onChange={reload} />
     </main>
   );
 }

@@ -28,6 +28,8 @@
   width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-size: 30px; color: var(--chalk);
   border: 1px dashed var(--chalk);
 }
+/* Marca de agua decorativa (el nº legible va debajo, en .card-inv) */
+.card-blank::before { content: attr(data-n); }
 .card-inv { font-size: 11px; letter-spacing: 0.08em; color: var(--graphite); margin-top: 6px; }
 .card-name { font-size: 15px; line-height: 1.25; }
 

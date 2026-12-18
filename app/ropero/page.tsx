@@ -24,9 +24,7 @@ function Thumb({ item }: { item: Item }) {
   }, [blob]);
   if (url) return <img src={url} alt="" className="card-img" />;
   return (
-    <span className="card-blank mono" aria-hidden="true">
-      {String(item.inv).padStart(4, "0")}
-    </span>
+    <span className="card-blank mono" aria-hidden="true" data-n={String(item.inv).padStart(4, "0")} />
   );
 }
 
