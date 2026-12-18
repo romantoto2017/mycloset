@@ -21,6 +21,7 @@ async function targetsOk(page: import("@playwright/test").Page) {
 test("onboarding sin violaciones axe AA y objetivos ≥44px", async ({ page }) => {
   const axe = () => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   await page.getByLabel("¿Cómo te llamás?").fill("Ana");
+  await page.waitForTimeout(600); // la habilitación del botón es una transición de 500 ms
   expect((await axe()).violations.map((v) => v.id)).toEqual([]);
   await targetsOk(page);
   await page.getByRole("button", { name: "seguir" }).click();

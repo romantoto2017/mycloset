@@ -93,3 +93,18 @@ body {
 .sheet-right { margin-left: auto; }
 .sheet-right a { color: var(--ink); min-height: var(--tap); display: inline-flex; align-items: center; }
 .alert { color: var(--baste); font-family: var(--font-mono), monospace; font-size: 14px; }
+
+/* Formularios */
+.step { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.ask { font-size: clamp(26px, 8vw, 36px); line-height: 1.1; font-weight: 400; margin: 24px 0 0; letter-spacing: -0.01em; }
+.help { font-size: 13px; margin: 0; min-height: 1.4em; }
+.step-actions { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; }
+.step-actions .btn:only-child { margin-left: auto; }
+
+.name-input {
+  font: inherit; font-size: 28px; color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px dashed var(--ink); border-radius: 0; padding: 8px 0;
+  min-height: var(--tap); caret-color: var(--ink); width: 100%;
+}
+.name-input:focus-visible { outline: none; border-bottom-style: solid; }
+
