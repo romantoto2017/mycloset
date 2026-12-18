@@ -87,7 +87,7 @@ body {
 }
 .sheet-mark {
   color: var(--ink); text-decoration: none; background: var(--white); padding: 4px 8px;
-  min-height: 32px; display: inline-flex; align-items: center; font-weight: 700;
+  min-height: var(--tap); min-width: var(--tap); justify-content: center; display: inline-flex; align-items: center; font-weight: 700;
   border-top: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink);
 }
 .sheet-right { margin-left: auto; }
