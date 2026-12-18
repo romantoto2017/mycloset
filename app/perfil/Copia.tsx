@@ -76,19 +76,22 @@ export default function Copia({ onChange }: { onChange: () => void }) {
         </button>
       </div>
 
-      <label className="field">
-        <span className="field-label mono">Importar una copia</span>
-        <input
-          type="file"
-          aria-label="importar copia"
-          className="file-input"
-          onChange={(e) => {
-            setFile(e.target.files?.[0] ?? null);
-            setMsg("");
-            setError("");
-          }}
-        />
-      </label>
+      <div className="step-actions">
+        <label className="btn btn--ghost file-btn">
+          importar copia
+          <input
+            type="file"
+            aria-label="importar copia"
+            className="overlay-input"
+            onChange={(e) => {
+              setFile(e.target.files?.[0] ?? null);
+              setMsg("");
+              setError("");
+              e.target.value = ""; // permite volver a elegir el mismo archivo
+            }}
+          />
+        </label>
+      </div>
       {file && (
         <div className="copia-choice">
           <p className="mono">{file.name}</p>

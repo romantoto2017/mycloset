@@ -46,4 +46,5 @@
 .copia-text { margin: 0; font-size: 15px; }
 .copia-choice { display: flex; flex-direction: column; gap: 8px; }
 .copia-choice p { margin: 0; }
-.file-input { font: inherit; font-size: 14px; min-height: var(--tap); }
+.file-btn { position: relative; display: inline-flex; align-items: center; outline: 1px dashed var(--ink); outline-offset: -1px; }
+.file-btn:focus-within { outline-style: solid; }

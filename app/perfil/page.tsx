@@ -8,6 +8,7 @@ import Copia from "./Copia";
 import { getProfile, normalizeName, saveProfile, type Mannequin } from "@/app/lib/profile";
 import { atelierDate, STORAGE_ERROR, useProfile } from "@/app/lib/useProfile";
 import "@/app/onboarding/onboarding.css";
+import "@/app/prenda/prenda.css";
 
 export default function Perfil() {
   const state = useProfile();
